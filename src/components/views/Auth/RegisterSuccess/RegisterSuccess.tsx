@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 const RegisterSuccess = () => {
   const router = useRouter();
   return (
-    <div className="flex w-screen flex-col items-center justify-center gap-10 p-4">
+    <div className="flex h-screen w-full flex-col items-center justify-center gap-6 overflow-hidden p-4">
       <div className="flex flex-col items-center justify-center gap-10">
         <Image
           src="/images/general/logo.svg"

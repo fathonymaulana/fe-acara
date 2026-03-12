@@ -10,30 +10,32 @@ interface PropTypes {
   className?: string;
   event?: IEvent;
   isLoading?: boolean;
-  key?: string;
 }
 
 const CardEvent = (props: PropTypes) => {
-  const { className, event, isLoading, key } = props;
+  const { className, event, isLoading } = props;
   return (
     <Card
       shadow="sm"
       isPressable
       as={Link}
       href={`/event/${event?.slug}`}
-      key={key}
       className={cn(className, "cursor-pointer")}
     >
       {!isLoading ? (
         <Fragment>
           <CardBody>
-            <Image
-              alt="cover"
-              src={`${event?.banner}`}
-              width={1920}
-              height={1080}
-              className="aspect-video w-full rounded-lg object-cover"
-            />
+            {typeof event?.banner === "string" ? (
+              <Image
+                alt="cover"
+                src={event.banner}
+                width={1920}
+                height={1080}
+                className="aspect-video w-full rounded-lg object-cover"
+              />
+            ) : (
+              <div className="aspect-video w-full rounded-lg bg-default-200" />
+            )}
           </CardBody>
           <CardFooter className="flex-col items-start pt-0 text-left">
             <h2 className="line-clamp-1 text-lg font-bold text-danger">

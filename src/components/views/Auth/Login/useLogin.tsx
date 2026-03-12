@@ -2,11 +2,11 @@ import { useContext, useState } from "react";
 import * as yup from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { ILogin } from "@/types/Auth";
+import { ILogin, SessionExtended } from "@/types/Auth";
 import authServices from "@/services/auth.service";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/router";
-import { signIn } from "next-auth/react";
+import { signIn, getSession } from "next-auth/react";
 import { ToasterContext } from "@/contexts/ToasterContext";
 
 const loginSchema = yup.object().shape({
@@ -38,8 +38,8 @@ const useLogin = () => {
       redirect: false,
       callbackUrl,
     });
-    if (result?.error && result?.status === 401) {
-      throw new Error("Login Failed");
+    if (result?.error) {
+      throw new Error(result.error);
     }
   };
 
@@ -51,13 +51,18 @@ const useLogin = () => {
         message: "Your credential is wrong",
       });
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       reset();
       setToaster({
         type: "success",
         message: "Login success",
       });
-      router.push(callbackUrl);
+      const session = await getSession();
+      if ((session?.user as any)?.role === "admin") {
+        router.push("/admin");
+      } else {
+        router.push(callbackUrl);
+      }
     },
   });
 

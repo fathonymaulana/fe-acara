@@ -14,6 +14,9 @@ export async function middleware(request: NextRequest) {
 
   if (pathname === "/auth/login" || pathname === "/auth/register") {
     if (token) {
+      if (token?.user?.role === "admin") {
+        return NextResponse.redirect(new URL("/admin", request.url));
+      }
       return NextResponse.redirect(new URL("/", request.url));
     }
   }

@@ -33,13 +33,17 @@ const HomeSlider = (props: PropTypes) => {
         >
           {banners?.map((banner: IBanner) => (
             <SwiperSlide key={banner._id}>
-              <Image
-                src={`${banner.image}`}
-                alt={`${banner.title}`}
-                className="h-[80%] w-full rounded-2xl object-cover lg:h-[90%]"
-                width={1920}
-                height={800}
-              />
+              {typeof banner.image === "string" ? (
+                <Image
+                  src={banner.image}
+                  alt={banner.title || "banner"}
+                  className="h-[80%] w-full rounded-2xl object-cover lg:h-[90%]"
+                  width={1920}
+                  height={800}
+                />
+              ) : (
+                <div className="h-[80%] w-full rounded-2xl bg-default-200 lg:h-[90%]" />
+              )}
             </SwiperSlide>
           ))}
         </Swiper>

@@ -32,13 +32,17 @@ const Home = () => {
         isLoaded={!isLoadingBanners}
         className="mb-16 h-[20vw] w-full rounded-2xl px-6 lg:px-0"
       >
-        <Image
-          src={dataBanners && dataBanners?.data[1]?.image}
-          alt="banner"
-          className="h-[20vw] w-full rounded-2xl object-cover object-center"
-          width={1920}
-          height={800}
-        />
+        {typeof dataBanners?.data?.[1]?.image === "string" ? (
+          <Image
+            src={dataBanners.data[1].image}
+            alt="banner"
+            className="h-[20vw] w-full rounded-2xl object-cover object-center"
+            width={1920}
+            height={800}
+          />
+        ) : (
+          <div className="h-[20vw] w-full rounded-2xl bg-default-200" />
+        )}
       </Skeleton>
       <HomeEventList
         title="Latest Event"

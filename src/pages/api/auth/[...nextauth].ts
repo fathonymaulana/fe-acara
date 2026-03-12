@@ -21,30 +21,34 @@ export default NextAuth({
       async authorize(
         credentials: Record<"identifier" | "password", string> | undefined,
       ): Promise<UserExtended | null> {
-        const { identifier, password } = credentials as {
-          identifier: string;
-          password: string;
-        };
+        try {
+          const { identifier, password } = credentials as {
+            identifier: string;
+            password: string;
+          };
 
-        const result = await authServices.login({
-          identifier,
-          password,
-        });
+          const result = await authServices.login({
+            identifier,
+            password,
+          });
 
-        const accessToken = result.data.data;
+          const accessToken = result.data.data;
 
-        const me = await authServices.getProfileWithToken(accessToken);
-        const user = me.data.data;
+          const me = await authServices.getProfileWithToken(accessToken);
+          const user = me.data.data;
 
-        if (
-          accessToken &&
-          result.status === 200 &&
-          user._id &&
-          me.status === 200
-        ) {
-          user.accessToken = accessToken;
-          return user;
-        } else {
+          if (
+            accessToken &&
+            result.status === 200 &&
+            user._id &&
+            me.status === 200
+          ) {
+            user.accessToken = accessToken;
+            return user;
+          } else {
+            return null;
+          }
+        } catch (error) {
           return null;
         }
       },
